@@ -15,7 +15,10 @@ module.exports = defineConfig({
     },
     base: "/",
     build: {
+        // Keep the frontend output where the Express server already serves it.
+        // Vercel's Output Directory is configured separately in vercel.json.
         assetsDir: "assets",
+        chunkSizeWarningLimit: 1000,
         emptyOutDir: true,
         outDir: "../dist",
     },
